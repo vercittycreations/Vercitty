@@ -1,0 +1,138 @@
+[
+  {
+    "id": "sunflag",
+    "title": "SunFlag Global Hospital",
+    "type": "Client project",
+    "description": "Hospital website with specialities, services, insurance details and appointment booking.",
+    "stack": [
+      "React",
+      "Firebase",
+      "Motion"
+    ],
+    "availability": "live"
+  },
+  {
+    "id": "ease-germany",
+    "title": "Ease Germany",
+    "type": "Client project",
+    "description": "Role-based learning platform for students, schools and staff preparing for Germany.",
+    "stack": [
+      "Next.js",
+      "React"
+    ],
+    "availability": "sign-in"
+  },
+  {
+    "id": "educrek",
+    "title": "EduCrek",
+    "type": "Client project",
+    "description": "Internship platform where students choose a track, apply and enrol online.",
+    "stack": [
+      "React",
+      "Firebase",
+      "Motion"
+    ],
+    "availability": "live"
+  },
+  {
+    "id": "medstock",
+    "title": "MedStock",
+    "type": "Internal product",
+    "description": "Medicine inventory and expiry tracking for store staff.",
+    "stack": [
+      "Next.js",
+      "React",
+      "Supabase"
+    ],
+    "availability": "sign-in"
+  },
+  {
+    "id": "vercitty-hq",
+    "title": "Vercitty HQ",
+    "type": "Internal product",
+    "description": "The workspace we built to run our own studio: work tracking, leads and team collaboration.",
+    "stack": [
+      "React",
+      "Supabase"
+    ],
+    "availability": "sign-in"
+  },
+  {
+    "id": "estate",
+    "title": "Luxury Real Estate",
+    "type": "Concept project",
+    "description": "Property listings with an interactive 3D showcase.",
+    "stack": [
+      "React",
+      "Three.js",
+      "Motion"
+    ],
+    "availability": "live"
+  },
+  {
+    "id": "diary",
+    "title": "Personal Diary",
+    "type": "Concept project",
+    "description": "A private diary for notes, tasks and daily planning.",
+    "stack": [
+      "React",
+      "Firebase"
+    ],
+    "availability": "live"
+  },
+  {
+    "id": "trader-hub",
+    "title": "Trader Hub",
+    "type": "Concept project",
+    "description": "Practise trading strategies with simulated prices and a virtual balance.",
+    "stack": [
+      "React",
+      "Firebase",
+      "Recharts"
+    ],
+    "availability": "live"
+  },
+  {
+    "id": "forgex",
+    "title": "Forgex Gym",
+    "type": "Concept project",
+    "description": "Training programmes and progress tracking for a performance gym.",
+    "stack": [
+      "React",
+      "Recharts",
+      "Motion"
+    ],
+    "availability": "live"
+  },
+  {
+    "id": "health-care",
+    "title": "Health Care+",
+    "type": "Concept project",
+    "description": "Clinic website with services, doctors and appointment requests.",
+    "stack": [
+      "React",
+      "Motion"
+    ],
+    "availability": "live"
+  },
+  {
+    "id": "saas",
+    "title": "SaaS Platform",
+    "type": "Concept project",
+    "description": "Landing site for a team software product.",
+    "stack": [
+      "React",
+      "Recharts",
+      "Motion"
+    ],
+    "availability": "live"
+  },
+  {
+    "id": "video",
+    "title": "Video Editing Portfolio",
+    "type": "Video work",
+    "description": "Edited videos and motion graphics, collected in one folder.",
+    "stack": [],
+    "availability": "live"
+  }
+]

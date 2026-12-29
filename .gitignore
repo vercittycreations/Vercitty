@@ -1,8 +1,33 @@
-node_modules
-dist
-.env
+# Dependencies and build output
+node_modules/
+dist/
+.vercel/
+*.tsbuildinfo
 
-# Full-size originals; the site uses the optimised .webp versions
-/public/images/team/*.png
-/public/images/branding/logo-*.png
-/public/images/branding/wordmark-*.png
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+.claude/settings.local.json
+
+# Logs, caches, test output
+*.log
+.cache/
+.eslintcache
+coverage/
+test-results/
+playwright-report/
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Full-size originals stay on this computer: the repository is public and the site uses the optimised copies
+/design-assets/team/
+/design-assets/branding/*.png
+/design-assets/background/

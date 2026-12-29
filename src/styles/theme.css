@@ -31,13 +31,12 @@
 }
 
 @theme {
-  --color-paper: #f5f4ef;
-  --color-surface: #ffffff;
-  --color-ink: #171717;
-  --color-royal: #2447d6;
-  /* Brief's #747474 is 4.3:1 on paper; this shade clears the 4.5:1 AA minimum */
-  --color-muted: #656561;
-  --color-line: #d9d7ce;
+  /* Dark site: paper is the text, ink is the ground */
+  --color-paper: #e6e1d8;
+  --color-ink: #12161f;
+  --color-muted: #cbc5b9;
+  --color-line: rgb(230 225 216 / 0.2);
+  --color-accent: #b4c0dc;
 
   --font-display: 'Newsreader Display', Georgia, serif;
   --font-sans: 'Manrope', system-ui, sans-serif;
@@ -74,14 +73,15 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     --gutter: clamp(1.25rem, 3.6vw, 4rem);
     scroll-padding-top: 4rem;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
     font-family: var(--font-sans);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -100,14 +100,14 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-royal);
+    outline: 2px solid var(--color-paper);
     outline-offset: 4px;
     border-radius: 2px;
   }
 
   ::selection {
-    background: var(--color-royal);
-    color: #fff;
+    background: var(--color-paper);
+    color: var(--color-ink);
   }
 }
 
@@ -121,6 +121,19 @@
 
   .section {
     padding-block: clamp(3.5rem, 5.6vw, 6rem);
+  }
+
+  /* Dark-tinted glass, used on the navbar, services list and contact form only. Lighter blur on phones to keep scrolling smooth. */
+  .glass {
+    border: 1px solid rgb(180 192 220 / 0.12);
+    background: rgb(15 20 32 / 0.62);
+    backdrop-filter: blur(8px);
+  }
+
+  @media (min-width: 48rem) {
+    .glass {
+      backdrop-filter: blur(12px);
+    }
   }
 
   .btn {
@@ -146,21 +159,21 @@
   }
 
   .btn-primary {
-    background: var(--color-ink);
-    color: var(--color-paper);
+    background: var(--color-paper);
+    color: var(--color-ink);
   }
 
   .btn-primary:hover {
-    background: var(--color-royal);
+    background: #cfc5b4;
   }
 
   .btn-outline {
-    border-color: var(--color-ink);
+    border-color: currentColor;
   }
 
   .btn-outline:hover {
-    background: var(--color-ink);
-    color: var(--color-paper);
+    background: var(--color-paper);
+    color: var(--color-ink);
   }
 
   /* Underline that draws in from the left on hover, focus or when current */
@@ -206,11 +219,15 @@
     width: 100%;
     min-height: 3rem;
     padding: 0.625rem 0;
-    border-bottom: 1px solid #8c8a82;
+    border-bottom: 1px solid #96907f;
     background: transparent;
     outline: none;
     appearance: none;
     transition: border-color 0.3s;
+  }
+
+  .field-box option {
+    background: var(--color-ink);
   }
 
   .field-box {
@@ -222,7 +239,7 @@
     position: absolute;
     inset: auto 0 0;
     height: 2px;
-    background: var(--color-royal);
+    background: var(--color-accent);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.45s var(--ease-out-soft);
@@ -266,7 +283,7 @@
   }
 
   .prose-legal li::marker {
-    color: var(--color-royal);
+    color: var(--color-accent);
   }
 }
 
@@ -283,7 +300,7 @@
 }
 
 @utility animate-page-in {
-  animation: page-in 0.45s ease-out both;
+  animation: page-in 0.45s ease-out backwards; /* not both: a held opacity isolates the page from the glass blur */
 }
 
 @media (prefers-reduced-motion: reduce) {
