@@ -1,16 +1,16 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { MotionConfig } from 'motion/react';
+import { useEffect, useRef } from 'react';
+import { BrowserRouter as Router, Link, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import { Navigation } from './components/Navigation';
 import { HeroSection } from './components/HeroSection';
-import { StatsSection } from './components/StatsSection';
+import { WorkSection } from './components/WorkSection';
+import { WorkPage } from './components/WorkPage';
 import { ServicesSection } from './components/ServicesSection';
 import { AboutSection } from './components/AboutSection';
-import { PortfolioSection } from './components/PortfolioSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
-import ContactSection from './components/ContactSection';
+import { TeamSection } from './components/TeamSection';
+import { ProcessSection } from './components/ProcessSection';
+import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { ScrollIndicator } from './components/ScrollIndicator';
-import { PromoBanner } from './components/PromoBanner';
-import { QuickLinksSection } from './components/QuickLinksSection';
 // Legal Pages
 import Privacy from './components/Privacy';
 import TermsService from './components/TermsService';
@@ -19,48 +19,77 @@ import Disclaimer from './components/Disclaimer';
 
 function Home() {
   return (
-    <div className="relative min-h-screen">
-      
-      {/* FIXED BACKGROUND IMAGE - Only for Home */}
-      <div 
-        className="fixed inset-0 -z-50 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url('https://imgs.search.brave.com/9kJAEjHfvCU0cf73hPMdush78DkImswESOHFYu9-3l0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJhY2Nlc3Mu/Y29tL2Z1bGwvMjE1/OTUxMC5qcGc')`,
-          backgroundAttachment: 'fixed',
-          backgroundSize: 'cover'
-        }}
-      />
-
-      {/* DARK OVERLAY - Only for Home */}
-      <div className="fixed inset-0 -z-40 bg-gradient-to-b from-black/30 via-black/20 to-black/30" />
-
-      {/* Navigation */}
-      <Navigation />
-
-      {/* Hero Section */}
+    <>
       <HeroSection />
-    <QuickLinksSection /> 
-      {/* Stats Section */}
-      <StatsSection />
-
-      {/* Services Section */}
+      <WorkSection />
       <ServicesSection />
-
-      {/* About Section */}
-      <AboutSection />
-
-      {/* Portfolio Section */}
-      <PortfolioSection />
-
-      {/* Testimonials Section */}
-      <TestimonialsSection />
-
-      {/* Contact Section */}
-      <div className="relative z-20">
-        <ContactSection />
+      <div id="about">
+        <AboutSection />
+        <TeamSection />
+        <ProcessSection />
       </div>
+      <ContactSection />
+    </>
+  );
+}
 
-      {/* Footer */}
+function NotFound() {
+  return (
+    <section className="shell pb-24 pt-10">
+      <h1 className="text-title">This page doesn't exist.</h1>
+      <Link to="/" className="btn btn-primary mt-8">
+        Go to the homepage
+      </Link>
+    </section>
+  );
+}
+
+const pageTitles: Record<string, string> = {
+  '/work': 'Work | Vercitty Creations',
+  '/privacy': 'Privacy Policy | Vercitty Creations',
+  '/terms': 'Terms of Service | Vercitty Creations',
+  '/cookies': 'Cookie Policy | Vercitty Creations',
+  '/disclaimer': 'Disclaimer | Vercitty Creations',
+};
+
+function RouteEffects() {
+  const { pathname, hash, key } = useLocation();
+  const navigationType = useNavigationType();
+  const previousPath = useRef(pathname);
+
+  useEffect(() => {
+    document.title = pageTitles[pathname] ?? 'Vercitty Creations';
+    const samePage = previousPath.current === pathname;
+    previousPath.current = pathname;
+
+    // Back/forward: leave the scroll position to the browser. A first load ('default' key) still has to find its #section.
+    if (navigationType === 'POP' && !(key === 'default' && hash)) return;
+
+    const smooth = samePage && key !== 'default' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior = smooth ? 'smooth' : 'instant';
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView({ behavior });
+    else window.scrollTo({ top: 0, behavior });
+  }, [pathname, hash, key, navigationType]);
+
+  return null;
+}
+
+function Page() {
+  const { pathname } = useLocation();
+  return (
+    <div id="page">
+      <main id="main" tabIndex={-1} key={pathname} className="animate-page-in outline-none">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/work" element={<WorkPage />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<TermsService />} />
+          <Route path="/cookies" element={<Cookie />} />
+          <Route path="/disclaimer" element={<Disclaimer />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
       <Footer />
     </div>
   );
@@ -68,21 +97,17 @@ function Home() {
 
 function App() {
   return (
-    <Router>
-      {/* Promo Banner - Add here outside Routes */}
-      <PromoBanner />
-      
-      {/* Scroll Indicator - Add here outside Routes */}
-      <ScrollIndicator />
-      
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/privacy" element={<Privacy />} />
-        <Route path="/terms" element={<TermsService />} />
-        <Route path="/cookies" element={<Cookie />} />
-        <Route path="/disclaimer" element={<Disclaimer />} />
-      </Routes>
-    </Router>
+    <MotionConfig reducedMotion="user">
+      {/* Transitions off: Back must render the page before the browser restores its scroll position */}
+      <Router useTransitions={false}>
+        <a href="#main" className="btn btn-primary fixed left-4 top-2 z-[60] -translate-y-20 focus:translate-y-0">
+          Skip to content
+        </a>
+        <Navigation />
+        <Page />
+        <RouteEffects />
+      </Router>
+    </MotionConfig>
   );
 }
 

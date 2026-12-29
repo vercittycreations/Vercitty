@@ -1,176 +1,296 @@
-@custom-variant dark (&:is(.dark *));
-
-:root {
-  --font-size: 16px;
-  --background: #ffffff;
-  --foreground: oklch(0.145 0 0);
-  --card: #ffffff;
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: #030213;
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.95 0.0058 264.53);
-  --secondary-foreground: #030213;
-  --muted: #ececf0;
-  --muted-foreground: #717182;
-  --accent: #e9ebef;
-  --accent-foreground: #030213;
-  --destructive: #d4183d;
-  --destructive-foreground: #ffffff;
-  --border: rgba(0, 0, 0, 0.1);
-  --input: transparent;
-  --input-background: #f3f3f5;
-  --switch-background: #cbced4;
-  --font-weight-medium: 500;
-  --font-weight-normal: 400;
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #030213;
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+/* Newsreader at its display cut: sharp, high-contrast letterforms for headings only */
+@font-face {
+  font-family: 'Newsreader Display';
+  src: url('/fonts/newsreader-display-normal.woff2') format('woff2');
+  font-weight: 300 500;
+  font-display: swap;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --font-weight-medium: 500;
-  --font-weight-normal: 400;
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+@font-face {
+  font-family: 'Newsreader Display';
+  src: url('/fonts/newsreader-display-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 300 500;
+  font-display: swap;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-input-background: var(--input-background);
-  --color-switch-background: var(--switch-background);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Holds the rupee sign used in the budget options */
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
+}
+
+@theme {
+  --color-paper: #f5f4ef;
+  --color-surface: #ffffff;
+  --color-ink: #171717;
+  --color-royal: #2447d6;
+  /* Brief's #747474 is 4.3:1 on paper; this shade clears the 4.5:1 AA minimum */
+  --color-muted: #656561;
+  --color-line: #d9d7ce;
+
+  --font-display: 'Newsreader Display', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+
+  /* Homepage headline: also limited by screen height, so the whole hero fits the first screen */
+  --text-headline: clamp(2.25rem, min(11.6vw, 9.5svh), 6rem);
+  --text-headline--line-height: 0.88;
+  --text-headline--letter-spacing: -0.04em;
+  --text-title: clamp(2.125rem, 3.7vw, 3.75rem);
+  --text-title--line-height: 1.02;
+  --text-title--letter-spacing: -0.035em;
+  /* Names in the team sequence */
+  --text-name: clamp(3.25rem, min(8.6vw, 17svh), 11rem);
+  --text-name--line-height: 0.94;
+  --text-name--letter-spacing: -0.04em;
+  /* Titles of standalone pages */
+  --text-page: clamp(2.5rem, 5vw, 5rem);
+  --text-page--line-height: 1;
+  --text-page--letter-spacing: -0.04em;
+  --text-heading: clamp(1.5rem, 1.9vw, 1.875rem);
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.02em;
+  --text-lead: clamp(1.0625rem, 1.25vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --text-headline: clamp(3rem, min(7.1vw, 12.5svh), 9.5rem);
+  }
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  html {
+    --gutter: clamp(1.25rem, 3.6vw, 4rem);
+    scroll-padding-top: 4rem;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-background text-foreground;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
 
-  html {
-    font-size: var(--font-size);
-  }
-
-  /* FIX: Removed hardcoded line-height: 1.5 from h1-h4.
-     That value was overriding Tailwind's leading-* utilities AND
-     causing bg-clip-text gradient boxes to clip ascenders (f, t, C).
-     Tailwind's own line-height tokens now have full control. */
-  h1 {
-    font-size: var(--text-2xl);
-    font-weight: var(--font-weight-medium);
-  }
-
-  h2 {
-    font-size: var(--text-xl);
-    font-weight: var(--font-weight-medium);
-  }
-
+  h1,
+  h2,
   h3 {
-    font-size: var(--text-lg);
-    font-weight: var(--font-weight-medium);
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
   }
 
-  h4 {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
+  button:not(:disabled) {
+    cursor: pointer;
   }
 
-  label {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.5;
+  :focus-visible {
+    outline: 2px solid var(--color-royal);
+    outline-offset: 4px;
+    border-radius: 2px;
   }
 
-  button {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.5;
+  ::selection {
+    background: var(--color-royal);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
   }
 
-  input {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-normal);
-    line-height: 1.5;
+  .section {
+    padding-block: clamp(3.5rem, 5.6vw, 6rem);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.625rem;
+    border: 1px solid transparent;
+    border-radius: 99px;
+    font-weight: 600;
+    line-height: 1.2;
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      color 0.3s,
+      transform 0.3s var(--ease-out-soft);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-royal);
+  }
+
+  .btn-outline {
+    border-color: var(--color-ink);
+  }
+
+  .btn-outline:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* Underline that draws in from the left on hover, focus or when current */
+  .underline-grow {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    padding-bottom: 0.2em;
+    transition:
+      background-size 0.45s var(--ease-out-soft),
+      color 0.3s;
+  }
+
+  .underline-grow:hover,
+  .group:hover .underline-grow,
+  .underline-grow[aria-current] {
+    background-size: 100% 1.5px;
+  }
+
+  /* Always underlined; the line redraws itself on hover */
+  .underline-rest {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 0.2em;
+    transition: color 0.3s;
+  }
+
+  a:hover > .underline-rest,
+  button:hover > .underline-rest,
+  .group:hover .underline-rest {
+    animation: redraw 0.7s var(--ease-out-soft);
+  }
+
+  /* Clips a line of display type for masked reveals, with room for descenders and italic overhang */
+  .line-mask {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0;
+    padding: 0.08em 0.12em 0.2em;
+    margin: -0.08em -0.12em -0.2em;
+  }
+
+  .field-box input,
+  .field-box select,
+  .field-box textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid #8c8a82;
+    background: transparent;
+    outline: none;
+    appearance: none;
+    transition: border-color 0.3s;
+  }
+
+  .field-box {
+    position: relative;
+  }
+
+  .field-box::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--color-royal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out-soft);
+    pointer-events: none;
+  }
+
+  .field-box:focus-within::after {
+    transform: scaleX(1);
+  }
+
+  /* Legal pages: long-form text styled by element so the content stays plain markup */
+  .prose-legal h2 {
+    font-size: var(--text-heading);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 2.25rem 0 0.75rem;
+  }
+
+  .prose-legal > h2:first-child {
+    margin-top: 0;
+  }
+
+  .prose-legal h3 {
+    font-size: 1.125rem;
+    margin: 1.5rem 0 0.25rem;
+  }
+
+  .prose-legal p {
+    margin-block: 0.75rem;
+  }
+
+  .prose-legal ul {
+    margin-block: 1rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .prose-legal li {
+    margin-block: 0.5rem;
+    padding-left: 0.375rem;
+  }
+
+  .prose-legal li::marker {
+    color: var(--color-royal);
+  }
+}
+
+@keyframes redraw {
+  from {
+    background-size: 0 1px;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@utility animate-page-in {
+  animation: page-in 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
   }
 }

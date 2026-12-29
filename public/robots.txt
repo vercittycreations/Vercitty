@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vercittycreations.in/sitemap.xml

@@ -1,3 +1,8 @@
 node_modules
 dist
 .env
+
+# Full-size originals; the site uses the optimised .webp versions
+/public/images/team/*.png
+/public/images/branding/logo-*.png
+/public/images/branding/wordmark-*.png
